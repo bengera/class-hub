@@ -1,6 +1,28 @@
 @use "../abstracts/" as *;
 @use "sass:map";
 
+thead {
+  @media only screen and (max-width: $bp-tablet) {
+    display: none;
+  }
+}
+
+tr {
+  @media only screen and (max-width: $bp-tablet) {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid black;
+    padding: 1rem;
+  }
+}
+
+th,
+td {
+  @media only screen and (max-width: $bp-tablet) {
+    border-bottom: 0;
+  }
+}
+
 .student-register {
   margin: 1rem;
   border-radius: 5px;
