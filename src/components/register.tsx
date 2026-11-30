@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import type { Student } from "../types/student";
-import { AddStudentModal } from "./modals/addStudentModal";
+import { AddStudentModal } from "./modals/AddStudentModal";
 import { EditStudentModal } from "./modals/EditStudentModal";
+import type { Student } from "../types/student";
 import { NotesModal } from "./modals/NotesModal";
 
 interface RegisterProps {
@@ -78,6 +78,8 @@ export function Register({
     student.name.toLowerCase().includes(search.toLowerCase().trim()),
   );
 
+  // const needsSupportNum = studentList.map((studen))
+
   const understandingOrder = {
     needsSupport: 0,
     developing: 1,
@@ -85,6 +87,16 @@ export function Register({
   };
 
   // FILTERING ON QUICK ACCESS FILTER PILL BUTTONS
+
+  const needHelpNum = studentList.filter(
+    (student) => student.understanding === "needsSupport",
+  ).length;
+
+  const followUpNum = studentList.filter((student) => student.followUp).length;
+
+  const lowPartNum = studentList.filter(
+    (student) => student.participation < 2,
+  ).length;
 
   let filteredList = filteredNames;
 
@@ -282,7 +294,7 @@ export function Register({
               className="circle"
               style={{ backgroundColor: "#e05263" }}
             ></span>
-            Needs Support
+            {`Needs Support (${needHelpNum})`}
           </button>
           <button
             className={
@@ -297,7 +309,7 @@ export function Register({
               className="circle"
               style={{ backgroundColor: "#e6a817" }}
             ></span>
-            Follow-up
+            {`Follow-up (${followUpNum})`}
           </button>
           <button
             className={
@@ -312,7 +324,7 @@ export function Register({
               className="circle"
               style={{ backgroundColor: "#7c5ce7" }}
             ></span>
-            Low Participation
+            {`Low Participation (${lowPartNum})`}
           </button>
         </div>
 
