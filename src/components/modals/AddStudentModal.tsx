@@ -14,7 +14,9 @@ export function AddStudentModal({
   function capitlizeName(name: string) {
     return name
       .split(" ")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .map((word, idx) =>
+        idx < 2 ? word.charAt(0).toUpperCase() + word.slice(1) : word,
+      )
       .join(" ");
   }
 

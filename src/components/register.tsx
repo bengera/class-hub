@@ -220,7 +220,7 @@ export function Register({
     // console.log(fullName);
     return fullName
       .split(" ")
-      .map((word) => word.charAt(0))
+      .map((word, idx) => (idx < 2 ? word.charAt(0) : ""))
       .join("")
       .toUpperCase();
   }
