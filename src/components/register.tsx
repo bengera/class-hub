@@ -359,6 +359,7 @@ export function Register({
             <tr className="top-row">
               {/* <th scope="col">#</th> */}
               {/* <th scope="col">Initials</th> */}
+              <th scope="col">#</th>
               <th scope="col">Student</th>
               <th scope="col">Participation</th>
               <th scope="col">Understanding</th>
@@ -374,9 +375,11 @@ export function Register({
 
               return (
                 <tr key={student.id}>
+                  <th scope="row">
+                    <p className="index">{idx + 1}</p>
+                  </th>
                   <th scope="row" className="student-register__row-name">
                     <div className="student-register__row-name-inner-wrapper">
-                      <p className="index">{idx + 1}</p>
                       <span
                         className={`student-register__profile-initials ${student.profileColor}`}
                       >
