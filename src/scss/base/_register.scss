@@ -2,24 +2,44 @@
 @use "sass:map";
 
 thead {
-  @media only screen and (max-width: $bp-tablet) {
-    display: none;
-  }
+  // @media only screen and (max-width: $bp-tablet) {
+  //   display: none;
+  // }
 }
 
 tr {
   @media only screen and (max-width: $bp-tablet) {
-    display: flex;
-    flex-direction: column;
     border: 1px solid black;
-    padding: 1rem;
+
+    padding: 0;
   }
+}
+
+th {
+  text-align: left;
 }
 
 th,
 td {
+  border-bottom: 1px solid rgb(206, 209, 206);
   @media only screen and (max-width: $bp-tablet) {
     border-bottom: 0;
+  }
+}
+
+td {
+  padding: 1rem;
+  @media only screen and (max-width: $bp-tablet) {
+    padding: 0.5rem;
+  }
+}
+
+table {
+  width: 100%;
+  margin-top: 2rem;
+  border-collapse: collapse;
+  @media only screen and (max-width: $bp-tablet) {
+    width: 95vw;
   }
 }
 
@@ -27,8 +47,11 @@ td {
   margin: 1rem;
   border-radius: 5px;
   position: relative;
-  // border: 1px solid black;
   width: 100%;
+
+  @media only screen and (max-width: $bp-tablet) {
+    padding: 1rem;
+  }
 
   &__index-cell {
     text-align: center;

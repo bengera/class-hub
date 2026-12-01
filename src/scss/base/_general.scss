@@ -17,16 +17,6 @@ button {
   cursor: pointer;
 }
 
-th {
-  text-align: left;
-}
-
-table {
-  width: 100%;
-  margin-top: 2rem;
-  border-collapse: collapse;
-}
-
 // th,
 // tr,
 // td {
@@ -38,16 +28,6 @@ table {
 // td {
 //   border: 1px solid rgb(48, 49, 48);
 // }
-
-// border-experiment
-td,
-th {
-  border-bottom: 1px solid rgb(206, 209, 206);
-}
-
-td {
-  padding: 1rem;
-}
 
 // td:nth-child(n + 2) {
 //   text-align: center;
@@ -183,4 +163,8 @@ td {
 
 .sections {
   display: flex;
+
+  @media only screen and (max-width: $bp-tablet) {
+    display: block;
+  }
 }
