@@ -2,15 +2,24 @@
 @use "sass:map";
 
 thead {
-  // @media only screen and (max-width: $bp-tablet) {
-  //   display: none;
-  // }
+  @media only screen and (max-width: $bp-mobile) {
+    display: none;
+  }
 }
 
 tr {
   @media only screen and (max-width: $bp-tablet) {
     // border: 1px solid black;
     padding: 0;
+  }
+
+  @media only screen and (max-width: $bp-mobile) {
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    grid-template-columns: min-content, min-content;
+    border: 1px solid black;
+    padding: 1rem;
+    border-radius: 8px;
   }
 }
 
@@ -42,6 +51,14 @@ table {
   }
 }
 
+tbody {
+  @media only screen and (max-width: $bp-mobile) {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
 .student-register {
   margin: 1rem;
   border-radius: 5px;
@@ -53,6 +70,13 @@ table {
     width: auto;
   }
 
+  &__mobile-text {
+    display: none;
+    @media only screen and (max-width: $bp-mobile) {
+      display: block;
+    }
+  }
+
   &__index-cell {
     text-align: center;
   }
@@ -61,6 +85,10 @@ table {
   }
 
   &__row-name {
+    @media only screen and (max-width: $bp-mobile) {
+      border-bottom: 1px solid rgb(206, 209, 206);
+      grid-row: 1;
+    }
   }
 
   &__row-name-inner-wrapper {
@@ -89,16 +117,27 @@ table {
   }
 
   &__participation-cell {
+    @media only screen and (max-width: $bp-mobile) {
+      grid-row: 2;
+    }
   }
 
   &__understanding-cell {
     width: 100px;
+    @media only screen and (max-width: $bp-mobile) {
+      display: flex;
+      grid-row: 3;
+    }
   }
 
   &__participation-cell-inner {
     display: flex;
     height: 50px;
     align-items: center;
+
+    @media only screen and (max-width: $bp-mobile) {
+      grid-row: 2;
+    }
   }
 
   &__toolbar {
@@ -109,6 +148,10 @@ table {
     @media only screen and (max-width: $bp-tablet) {
       grid-template-columns: 1fr 1fr 1fr 1fr;
     }
+
+    @media only screen and (max-width: $bp-mobile) {
+      display: block;
+    }
   }
 
   &__dropdown {
@@ -117,6 +160,11 @@ table {
     @media only screen and (max-width: $bp-tablet) {
       grid-row: 2;
       grid-column: 4;
+    }
+
+    @media only screen and (max-width: $bp-mobile) {
+      padding: 1rem;
+      margin-top: 1rem;
     }
   }
 
@@ -130,6 +178,10 @@ table {
     border-radius: $radius-md;
     grid-column: 3/3;
     height: 43px;
+
+    @media only screen and (max-width: $bp-mobile) {
+      margin-left: 1rem;
+    }
   }
 }
 
@@ -165,6 +217,11 @@ table {
   @media only screen and (max-width: $bp-tablet) {
     grid-row: 2;
     grid-column: 1/4;
+  }
+
+  @media only screen and (max-width: $bp-mobile) {
+    display: flex;
+    flex-direction: column;
   }
 }
 
@@ -312,6 +369,18 @@ $profile-colors: (
 
 .td-follow-up {
   text-align: center;
+  @media only screen and (max-width: $bp-mobile) {
+    display: flex;
+    border-bottom: 1px solid rgb(206, 209, 206);
+    grid-row: 4;
+  }
+}
+
+.edit-cell {
+  @media only screen and (max-width: $bp-mobile) {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
 .toast {
@@ -324,4 +393,10 @@ $profile-colors: (
   text-align: center;
   padding: 0.5rem;
   font-size: 14px;
+}
+
+.index {
+  @media only screen and (max-width: $bp-mobile) {
+    display: none;
+  }
 }

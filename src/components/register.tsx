@@ -391,6 +391,9 @@ export function Register({
 
                   <td className="student-register__participation-cell">
                     <div className="student-register__participation-cell-inner">
+                      <p className="student-register__mobile-text">
+                        Participation
+                      </p>
                       <div className="participation-circles">
                         {Array.from({
                           length: participationNum > 5 ? 5 : participationNum,
@@ -415,6 +418,9 @@ export function Register({
                   </td>
 
                   <td className="student-register__understanding-cell">
+                    <p className="student-register__mobile-text">
+                      Understanding
+                    </p>
                     <select
                       className={`understanding understanding--${student.understanding}`}
                       value={student.understanding}
@@ -432,6 +438,7 @@ export function Register({
                   </td>
 
                   <td className="td-follow-up">
+                    <p className="student-register__mobile-text">Follow-up</p>
                     <input
                       type="checkbox"
                       checked={student.followUp && true}
