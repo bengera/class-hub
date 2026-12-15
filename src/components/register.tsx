@@ -449,6 +449,9 @@ export function Register({
                   </td>
                   <td className="cell-notes">
                     <div className="cell-notes-inner">
+                      <p className="cell-notes__text">
+                        Notes:({`${student.notes.length}`})
+                      </p>
                       <img
                         className="icon-note"
                         src="note-icon.svg"

@@ -10,28 +10,13 @@ body {
   font-family: $font-family-primary;
   font-size: $font-size-base;
   font-weight: $font-weight-regular;
+  background-color: rgb(241, 241, 241);
   // line-height: $line-height-base;
 }
 
 button {
   cursor: pointer;
 }
-
-// th,
-// tr,
-// td {
-//   border: 1px solid black;
-// }
-
-// table,
-// th,
-// td {
-//   border: 1px solid rgb(48, 49, 48);
-// }
-
-// td:nth-child(n + 2) {
-//   text-align: center;
-// }
 
 .app {
   display: flex;
