@@ -386,6 +386,12 @@ export function Register({
                         {getFirstTwoLetters(student.name)}
                       </span>
                       {student.name}
+                      <img
+                        className="edit-icon-mobile"
+                        src="edit-icon.svg"
+                        alt="edit icon"
+                        onClick={() => handleOpenEditModal(student.id)}
+                      />
                     </div>
                   </th>
 
@@ -419,7 +425,7 @@ export function Register({
 
                   <td className="student-register__understanding-cell">
                     <p className="student-register__mobile-text">
-                      Understanding
+                      Understanding:
                     </p>
                     <select
                       className={`understanding understanding--${student.understanding}`}

@@ -216,6 +216,13 @@ tbody {
 
 .cell-notes-inner {
   position: relative;
+
+  @media only screen and (max-width: $bp-mobile) {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
 }
 
 .cell-notes-span {
@@ -368,6 +375,13 @@ $profile-colors: (
   }
 }
 
+input[type="checkbox"] {
+  @media only screen and (max-width: $bp-mobile) {
+    transform: scale(1.5);
+    margin-left: 1rem;
+  }
+}
+
 .participation-circles {
   display: flex;
   gap: 0.6rem;
@@ -417,6 +431,10 @@ $profile-colors: (
   @media only screen and (max-width: $bp-mobile) {
     font-size: 20px;
     margin-left: 2rem;
+    border: 0;
+    background: none;
+    border-radius: 0;
+    background-color: none;
   }
 }
 
@@ -433,6 +451,7 @@ $profile-colors: (
   @media only screen and (max-width: $bp-mobile) {
     grid-column: 2;
     grid-row: 1;
+    display: none;
   }
 }
 
