@@ -385,7 +385,7 @@ export function Register({
                       >
                         {getFirstTwoLetters(student.name)}
                       </span>
-                      {student.name}
+                      <p className="student-register__name"> {student.name}</p>
                       <img
                         className="edit-icon-mobile"
                         src="edit-icon.svg"

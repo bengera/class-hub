@@ -9,7 +9,7 @@ thead {
 
 tr {
   @media only screen and (max-width: $bp-tablet) {
-    padding: 0;
+    padding: 1.5rem;
   }
 
   @media only screen and (max-width: $bp-mobile) {
@@ -76,6 +76,7 @@ tbody {
     display: none;
     @media only screen and (max-width: $bp-mobile) {
       display: block;
+      margin-right: 2rem;
     }
   }
 
@@ -430,7 +431,6 @@ input[type="checkbox"] {
 
   @media only screen and (max-width: $bp-mobile) {
     font-size: 20px;
-    margin-left: 2rem;
     border: 0;
     background: none;
     border-radius: 0;
