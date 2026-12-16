@@ -64,15 +64,23 @@ button {
   top: 33%;
   left: 50%;
   transform: translate(-50%, -50%);
+
+  @media only screen and (max-width: $bp-mobile) {
+    top: unset;
+    left: unset;
+    transform: none;
+    width: 90%;
+    position: fixed;
+    padding: 10px;
+    margin: 0 auto;
+  }
 }
 
 .student-modal {
   &__info-container {
     display: flex;
-    // border: 1px solid black;
     justify-content: left;
     align-items: center;
-    // margin-left: 2rem;
     gap: 2rem;
   }
 
@@ -104,8 +112,8 @@ button {
 }
 
 .new-student-modal {
-  width: 400px;
-  height: 300px;
+  // width: 400px;
+  // height: 300px;
 }
 
 .edit-cell {
