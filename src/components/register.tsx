@@ -454,6 +454,17 @@ export function Register({
                     />
                   </td>
                   <td className="cell-notes">
+                    {isEditStudentModalOpen &&
+                    student.id === selectedStudentId ? (
+                      <EditStudentModal
+                        handleEditName={handleEditName}
+                        handleDeleteStudent={handleDeleteStudent}
+                        setNewName={setNewName}
+                        setIsEditStudentModalOpen={setIsEditStudentModalOpen}
+                        student={student}
+                        newName={newName}
+                      />
+                    ) : null}
                     <div className="cell-notes-inner">
                       <p className="cell-notes__text">
                         Notes:({`${student.notes.length}`})
@@ -487,18 +498,6 @@ export function Register({
                       alt="edit icon"
                       onClick={() => handleOpenEditModal(student.id)}
                     />
-
-                    {isEditStudentModalOpen &&
-                    student.id === selectedStudentId ? (
-                      <EditStudentModal
-                        handleEditName={handleEditName}
-                        handleDeleteStudent={handleDeleteStudent}
-                        setNewName={setNewName}
-                        setIsEditStudentModalOpen={setIsEditStudentModalOpen}
-                        student={student}
-                        newName={newName}
-                      />
-                    ) : null}
                   </td>
                 </tr>
               );
