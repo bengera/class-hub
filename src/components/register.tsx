@@ -214,7 +214,7 @@ export function Register({
     console.log("handling deleting student");
     const updatedList = studentList.filter((student) => student.id !== id);
     setStudentList(updatedList);
-    setOverlay(false);
+    setIsEditStudentModalOpen(false);
   }
 
   function getFirstTwoLetters(fullName: string) {
