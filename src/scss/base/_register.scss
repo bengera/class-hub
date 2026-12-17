@@ -66,6 +66,7 @@ tbody {
   border-radius: 5px;
   position: relative;
   width: 100%;
+  background: white;
 
   @media only screen and (max-width: $bp-tablet) {
     padding: 1rem;
@@ -175,6 +176,8 @@ tbody {
   &__dropdown {
     grid-column: 3/-1;
     grid-row: 2;
+    align-self: center;
+    padding: 1rem;
 
     @media only screen and (max-width: $bp-tablet) {
       grid-row: 2;
@@ -198,8 +201,7 @@ tbody {
     align-self: end;
     border: 1px solid $color-neutral-300;
     border-radius: $radius-md;
-
-    height: 43px;
+    padding: 1rem;
 
     @media only screen and (max-width: $bp-mobile) {
       margin-left: 0;
@@ -209,6 +211,16 @@ tbody {
   }
 }
 
+// Custom dropdown (no firefox support)
+.student-register__dropdown,
+.student-register__dropdown::picker(select) {
+  appearance: base-select;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 0.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
 .cell-notes {
   &__text {
     display: none;
@@ -408,30 +420,39 @@ input[type="checkbox"] {
 
 .understanding {
   padding: 0.5rem 2rem 0.5rem 0.75rem;
-  border: 1px solid;
+  border: 0;
   border-radius: 50px;
   font: inherit;
   cursor: pointer;
 
   &--secure {
     background-color: #ecfdf3;
-    border-color: #86d7a5;
+    border: 1px solid #6bc58e;
+    color: #287a4b;
   }
 
   &--developing {
     background-color: #fff8e1;
-    border-color: #e5bd55;
+    border: 1px solid #d4a83e;
+    color: #946b18;
   }
 
   &--needsSupport {
     background-color: #fff0f0;
-    border-color: #e99a9a;
+    border: 1px solid #df8282;
+    color: #b34545;
   }
 
   &:focus-visible {
     outline: 3px solid #7c5ce7;
     outline-offset: 2px;
   }
+
+  // &__option {
+  //   &:hover {
+  //     background-color: #f3f4f6;
+  //   }
+  // }
 
   @media only screen and (max-width: $bp-mobile) {
     font-size: 20px;

@@ -1,0 +1,86 @@
+@use "../abstracts/" as *;
+.modal {
+  background-color: rgb(221, 220, 220);
+  border: 2px solid black;
+  padding: 1.5rem;
+  width: 518px;
+  z-index: 100;
+  position: absolute;
+  top: 33%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  @media only screen and (max-width: $bp-mobile) {
+    left: unset;
+    transform: none;
+    width: 90%;
+    position: fixed;
+    padding: 10px;
+    margin: 0 auto;
+  }
+}
+
+.student-modal {
+  &__info-container {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  &__notes-field {
+    width: 90%;
+    height: 150px;
+    resize: none;
+  }
+
+  &__notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__btn-close {
+    position: absolute;
+
+    padding: 0.5rem;
+    right: 9px;
+    top: 8px;
+  }
+}
+
+.bottom-buttons-container {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.new-student-modal {
+  // width: 400px;
+  // height: 300px;
+}
+
+.edit-cell {
+  padding: 1rem;
+}
+
+.edit-icon,
+.edit-icon-mobile {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.edit-icon-mobile {
+  display: none;
+
+  @media only screen and (max-width: $bp-mobile) {
+    display: block;
+    margin-left: auto;
+    width: 25px;
+    height: 25px;
+  }
+}
+
+.edit-student-modal {
+}

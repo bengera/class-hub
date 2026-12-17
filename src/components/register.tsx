@@ -438,9 +438,24 @@ export function Register({
                         )
                       }
                     >
-                      <option value="secure">Secure</option>
-                      <option value="developing">Developing</option>
-                      <option value="needsSupport">Needs Support</option>
+                      <option
+                        className="understanding__option option-secure"
+                        value="secure"
+                      >
+                        Secure
+                      </option>
+                      <option
+                        className="understanding__option option-developing"
+                        value="developing"
+                      >
+                        Developing
+                      </option>
+                      <option
+                        className="understanding__option option-needsSupport"
+                        value="needsSupport"
+                      >
+                        Needs Support
+                      </option>
                     </select>
                   </td>
 
