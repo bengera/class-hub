@@ -1,6 +1,7 @@
 @use "../abstracts/" as *;
 @use "sass:map";
 
+// GENERAL
 thead {
   @media only screen and (max-width: $bp-mobile) {
     display: none;
@@ -61,6 +62,7 @@ tbody {
   }
 }
 
+// REGISTER
 .student-register {
   margin: 1rem;
   border-radius: 5px;
@@ -321,6 +323,124 @@ tbody {
   }
 }
 
+.circle {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+
+  @media only screen and (max-width: $bp-mobile) {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+input[type="checkbox"] {
+  @media only screen and (max-width: $bp-mobile) {
+    transform: scale(1.5);
+    margin-left: 1rem;
+  }
+}
+
+.participation-circles {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.3rem;
+}
+
+.circle--fill {
+  background-color: $color-primary-500;
+}
+
+.circle--empty {
+  background-color: rgb(224, 222, 222);
+}
+
+.icon-note {
+  width: 25px;
+  cursor: pointer;
+}
+
+// Set options background
+option {
+  background-color: #fff;
+  color: #333;
+  border-color: #fff;
+}
+
+.understanding {
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 50px;
+  font: inherit;
+  cursor: pointer;
+
+  &--secure {
+    background-color: #ecfdf3;
+    border: 1px solid #6bc58e;
+    color: #287a4b;
+  }
+
+  &--developing {
+    background-color: #fff8e1;
+    border: 1px solid #d4a83e;
+    color: #946b18;
+  }
+
+  &--needsSupport {
+    background-color: #fff0f0;
+    border: 1px solid #df8282;
+    color: #b34545;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #7c5ce7;
+    outline-offset: 2px;
+  }
+
+  @media only screen and (max-width: $bp-mobile) {
+    font-size: 20px;
+    border: 0;
+    background: none;
+    border-radius: 0;
+    background-color: none;
+  }
+}
+
+.td-follow-up {
+  text-align: center;
+  @media only screen and (max-width: $bp-mobile) {
+    display: flex;
+    border-bottom: 1px solid rgb(206, 209, 206);
+    grid-row: 4;
+  }
+}
+
+.edit-cell {
+  @media only screen and (max-width: $bp-mobile) {
+    grid-column: 2;
+    grid-row: 1;
+    display: none;
+  }
+}
+
+.toast {
+  position: absolute;
+  background-color: red;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  text-align: center;
+  padding: 0.5rem;
+  font-size: 14px;
+}
+
+.index {
+  @media only screen and (max-width: $bp-mobile) {
+    display: none;
+  }
+}
+
 // PROFILE NAMES
 
 $profile-colors: (
@@ -378,122 +498,5 @@ $profile-colors: (
   .#{$color-name} {
     background-color: map.get($color-value, background);
     color: map.get($color-value, text);
-  }
-}
-
-.circle {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-
-  @media only screen and (max-width: $bp-mobile) {
-    width: 20px;
-    height: 20px;
-  }
-}
-
-input[type="checkbox"] {
-  @media only screen and (max-width: $bp-mobile) {
-    transform: scale(1.5);
-    margin-left: 1rem;
-  }
-}
-
-.participation-circles {
-  display: flex;
-  gap: 0.6rem;
-  padding: 0.3rem;
-}
-
-.circle--fill {
-  background-color: $color-primary-500;
-}
-
-.circle--empty {
-  background-color: rgb(224, 222, 222);
-}
-
-.icon-note {
-  width: 25px;
-  cursor: pointer;
-}
-
-.understanding {
-  padding: 0.5rem 2rem 0.5rem 0.75rem;
-  border: 0;
-  border-radius: 50px;
-  font: inherit;
-  cursor: pointer;
-
-  &--secure {
-    background-color: #ecfdf3;
-    border: 1px solid #6bc58e;
-    color: #287a4b;
-  }
-
-  &--developing {
-    background-color: #fff8e1;
-    border: 1px solid #d4a83e;
-    color: #946b18;
-  }
-
-  &--needsSupport {
-    background-color: #fff0f0;
-    border: 1px solid #df8282;
-    color: #b34545;
-  }
-
-  &:focus-visible {
-    outline: 3px solid #7c5ce7;
-    outline-offset: 2px;
-  }
-
-  // &__option {
-  //   &:hover {
-  //     background-color: #f3f4f6;
-  //   }
-  // }
-
-  @media only screen and (max-width: $bp-mobile) {
-    font-size: 20px;
-    border: 0;
-    background: none;
-    border-radius: 0;
-    background-color: none;
-  }
-}
-
-.td-follow-up {
-  text-align: center;
-  @media only screen and (max-width: $bp-mobile) {
-    display: flex;
-    border-bottom: 1px solid rgb(206, 209, 206);
-    grid-row: 4;
-  }
-}
-
-.edit-cell {
-  @media only screen and (max-width: $bp-mobile) {
-    grid-column: 2;
-    grid-row: 1;
-    display: none;
-  }
-}
-
-.toast {
-  position: absolute;
-  background-color: red;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: auto;
-  text-align: center;
-  padding: 0.5rem;
-  font-size: 14px;
-}
-
-.index {
-  @media only screen and (max-width: $bp-mobile) {
-    display: none;
   }
 }
