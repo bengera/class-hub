@@ -29,7 +29,7 @@ function App() {
             setNewStudent={setNewStudent}
             setOverlay={setOverlay}
           />
-          <Overview />
+          <Overview studentList={studentList} />
         </div>
       </main>
     </div>

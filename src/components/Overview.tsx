@@ -1,4 +1,20 @@
-export function Overview({}) {
+import type { Student } from "../types/student";
+
+interface OverviewProps {
+  studentList: Student[];
+}
+
+export function Overview({ studentList }: OverviewProps) {
+  const lowPartNum = studentList.filter(
+    (student) => student.participation < 2,
+  ).length;
+
+  const followUpNum = studentList.filter((student) => student.followUp).length;
+
+  const needHelpNum = studentList.filter(
+    (student) => student.understanding === "needsSupport",
+  ).length;
+
   return (
     <div className="overview">
       <div className="overview-snapshot">
@@ -11,7 +27,7 @@ export function Overview({}) {
               className="number-data__icon"
             />
             <div className="number-data__container-right">
-              <p className="number-data__total-number">24</p>
+              <p className="number-data__total-number">{studentList.length}</p>
               <p className="number-data__total__description">Total Students</p>
             </div>
           </div>
@@ -22,7 +38,7 @@ export function Overview({}) {
               className="number-data__icon"
             />
             <div className="number-data__container-right">
-              <p className="number-data__total-number">3</p>
+              <p className="number-data__total-number">{lowPartNum}</p>
               <p className="number-data__total__description">
                 Low Participation
               </p>
@@ -31,7 +47,7 @@ export function Overview({}) {
           <div className="number-data__container">
             <img src="flag.svg" alt="flag icon" className="number-data__icon" />
             <div className="number-data__container-right">
-              <p className="number-data__total-number">6</p>
+              <p className="number-data__total-number">{followUpNum}</p>
               <p className="number-data__total__description">
                 Follow-up flagged
               </p>
@@ -44,7 +60,7 @@ export function Overview({}) {
               className="number-data__icon"
             />
             <div className="number-data__container-right">
-              <p className="number-data__total-number">4</p>
+              <p className="number-data__total-number">{needHelpNum}</p>
               <p className="number-data__total__description">Need support</p>
             </div>
           </div>

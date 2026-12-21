@@ -442,11 +442,6 @@ export function Register({
                         className="understanding__option option-secure"
                         value="secure"
                       >
-                        <span
-                          className="understanding__dot"
-                          style={{ backgroundColor: "#34c38f" }}
-                          aria-hidden="true"
-                        ></span>
                         Secure
                       </option>
                       <option
