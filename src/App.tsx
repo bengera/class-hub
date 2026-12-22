@@ -13,6 +13,7 @@ function App() {
   const [studentList, setStudentList] = useState<Student[]>(
     data.studentlist as Student[],
   );
+
   const [newStudent, setNewStudent] = useState<string>("");
   const [overlay, setOverlay] = useState<boolean>(false);
 
