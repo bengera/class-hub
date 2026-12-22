@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import data from "../data.json";
 // STYLES
 import "./scss/main.scss";
@@ -10,8 +10,24 @@ import { Header } from "./components/Header";
 import { Overview } from "./components/Overview";
 
 function App() {
-  const [studentList, setStudentList] = useState<Student[]>(
-    data.studentlist as Student[],
+  const [studentList, setStudentList] = useState<Student[]>(() => {
+    try {
+      const storedList = localStorage.getItem("students");
+      if (!storedList) {
+        return data.studentlist as Student[];
+      }
+      return JSON.parse(storedList);
+    } catch (err) {
+      console.log(err);
+      return data.studentlist as Student[];
+    }
+  });
+
+  useEffect(
+    function () {
+      localStorage.setItem("students", JSON.stringify(studentList));
+    },
+    [studentList],
   );
 
   const [newStudent, setNewStudent] = useState<string>("");
