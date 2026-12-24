@@ -304,6 +304,7 @@ export function Register({
                 ? "button btn-filter__follow-up active"
                 : "button btn-filter__follow-up"
             }
+            disabled={followUpNum === 0 ? true : false}
             onClick={() => setSelectedQuickFilter("followUp")}
           >
             {" "}
@@ -320,6 +321,7 @@ export function Register({
                 : "button btn-filter__low-participation"
             }
             onClick={() => setSelectedQuickFilter("lowParticipation")}
+            disabled={lowPartNum === 0 ? true : false}
           >
             {" "}
             <span
