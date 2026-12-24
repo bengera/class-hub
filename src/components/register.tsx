@@ -356,16 +356,16 @@ export function Register({
         <table>
           <tbody>
             <tr>
-              <td colSpan={5}>
-                {sortedStudents.length === 0 && <p>No students found</p>}
-              </td>
+              {sortedStudents.length === 0 && (
+                <td colSpan={5}>
+                  <p>No Students found</p>
+                </td>
+              )}
             </tr>
           </tbody>
 
           <thead>
             <tr className="top-row">
-              {/* <th scope="col">#</th> */}
-              {/* <th scope="col">Initials</th> */}
               <th scope="col">#</th>
               <th scope="col">Student</th>
               <th scope="col">Participation</th>
@@ -479,6 +479,7 @@ export function Register({
                     {isEditStudentModalOpen &&
                     student.id === selectedStudentId ? (
                       <EditStudentModal
+                        setStudentList={setStudentList}
                         handleEditName={handleEditName}
                         handleDeleteStudent={handleDeleteStudent}
                         setNewName={setNewName}
