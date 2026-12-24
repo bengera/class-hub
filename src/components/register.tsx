@@ -287,6 +287,7 @@ export function Register({
                 ? "button btn-filter__needs-support active"
                 : "button btn-filter__needs-support"
             }
+            disabled={needHelpNum === 0 ? true : false}
             onClick={() => {
               setSelectedQuickFilter("needsSupport");
             }}
@@ -351,11 +352,14 @@ export function Register({
       </div>
       <div className="student-register__names-list">
         <table>
-          {sortedStudents.length === 0 && (
+          <tbody>
             <tr>
-              <td colSpan={5}>No students found</td>
+              <td colSpan={5}>
+                {sortedStudents.length === 0 && <p>No students found</p>}
+              </td>
             </tr>
-          )}
+          </tbody>
+
           <thead>
             <tr className="top-row">
               {/* <th scope="col">#</th> */}
